@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FrameFlow",
+  "version": "0.2.3",
+  "identifier": "studio.frameflow.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../../.tmp/web"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "帧律 FrameFlow · MV 创作工作台",
+        "width": 1480,
+        "height": 980,
+        "minWidth": 1100,
+        "minHeight": 760,
+        "backgroundColor": "#101113",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost https://asset.localhost blob: data:; media-src 'self' asset: http://asset.localhost https://asset.localhost blob: data:; connect-src asset: http://asset.localhost https://asset.localhost 'self' ipc: http://ipc.localhost https://ipc.localhost ws://127.0.0.1:1420",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost https://asset.localhost blob: data:; media-src 'self' asset: http://asset.localhost https://asset.localhost blob: data:; connect-src asset: http://asset.localhost https://asset.localhost ipc: http://ipc.localhost https://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ]
+  }
+}

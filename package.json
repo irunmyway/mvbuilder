@@ -1,0 +1,20 @@
+{
+  "name": "frameflow-workspace",
+  "version": "0.2.3",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix app ci",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "preview": "npm --prefix app run preview",
+    "desktop": "npm --prefix app run desktop",
+    "desktop:build": "npm --prefix app run desktop:build && node scripts/stage-release.mjs",
+    "desktop:bundle": "npm --prefix app run desktop:bundle",
+    "test": "npm --prefix app run test",
+    "check:rust": "npm --prefix app run check:rust",
+    "tauri": "node scripts/tauri.mjs",
+    "worker:build": "node scripts/python.mjs ../scripts/build_worker.py",
+    "test:python": "node scripts/python.mjs -m pytest -q",
+    "release": "npm run worker:build && npm run desktop:build"
+  }
+}

@@ -1,0 +1,13 @@
+import { copyFileSync, mkdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
+import { repositoryRoot, developmentEnvironment } from "./toolchain.mjs";
+const version=spawnSync("rustc",["-vV"],{env:developmentEnvironment(),encoding:"utf8",windowsHide:true});
+const target=version.stdout?.match(/^host: (.+)$/m)?.[1];
+if(!target)throw new Error("Cannot determine Rust target");
+const suffix=process.platform==="win32"?".exe":"";
+const destination=join(repositoryRoot,"releases");
+mkdirSync(destination,{recursive:true});
+copyFileSync(join(repositoryRoot,".tmp","rust-target","release","frameflow"+suffix),join(destination,"FrameFlow"+suffix));
+copyFileSync(join(repositoryRoot,"app","src-tauri","binaries","mvbuild-worker-"+target+suffix),join(destination,"mvbuild-worker"+suffix));
+console.log("Ready: "+join(destination,"FrameFlow"+suffix));
